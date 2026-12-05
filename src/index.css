@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --yt-red: #ff0000;
+    --yt-red-dark: #cc0000;
+    --yt-ink: #0f0f0f;
+    --yt-body: #27272a;
+    --yt-muted: #606060;
+    --yt-surface: #f8f9fa;
+    --yt-border: #e5e7eb;
+  }
+
+  html {
+    max-width: 100%;
+    overflow-x: clip;
+    background-color: #ffffff;
+    color: #0f0f0f;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+    background-color: #ffffff;
+    color: #0f0f0f;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    margin: 0;
+  }
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-x {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Ensure scroll targets don't sit hidden beneath sticky header + notch */
+.section-anchor {
+  scroll-margin-top: calc(4.5rem + env(safe-area-inset-top));
+}
+
+/* Touch friendly min sizes */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Custom thin scrollbar for desktop TOC & horizontal tables */
+.clean-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.clean-scroll::-webkit-scrollbar-thumb {
+  background-color: #d4d4d8;
+  border-radius: 9999px;
+}
+
+.clean-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
